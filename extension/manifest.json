@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "JobTracker – Nhận JD",
+  "version": "1.0.0",
+  "description": "Gửi JD từ tab tuyển dụng bạn mở về JobTracker sau khi trang tải xong.",
+  "permissions": ["scripting", "storage"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "background": { "service_worker": "worker.js" },
+  "content_scripts": [{
+    "matches": ["http://127.0.0.1/*", "http://localhost/*"],
+    "js": ["bridge.js"],
+    "run_at": "document_idle"
+  }]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "demo-frontend",
+    "url": "https://jobs.example.com/linear/frontend-engineer",
+    "title": "Frontend Engineer",
+    "company": "Linear",
+    "initial": "L",
+    "tone": "violet",
+    "location": "Remote",
+    "workMode": "Toàn thời gian",
+    "summary": "Xây dựng trải nghiệm web cho nền tảng quản lý công việc, tập trung vào chất lượng tương tác và hiệu năng giao diện.",
+    "responsibilities": ["Phát triển tính năng với React và TypeScript.", "Phối hợp với designer để hoàn thiện trải nghiệm người dùng.", "Theo dõi và cải thiện hiệu năng trên trình duyệt."],
+    "required": ["React", "TypeScript", "CSS"],
+    "preferred": ["GraphQL", "Playwright"],
+    "companyInfo": "Trong kịch bản mẫu, Linear phát triển phần mềm quản lý dự án và theo dõi công việc dành cho đội ngũ sản phẩm.",
+    "sources": [{ "label": "JD mẫu · Frontend Engineer", "url": "", "note": "Dữ liệu mẫu tích hợp" }]
+  },
+  {
+    "id": "demo-backend",
+    "url": "https://jobs.example.com/stripe/backend-engineer",
+    "title": "Backend Engineer",
+    "company": "Stripe",
+    "initial": "S",
+    "tone": "blue",
+    "location": "Singapore",
+    "workMode": "Toàn thời gian",
+    "summary": "Phát triển API và hạ tầng hỗ trợ xử lý thanh toán với trọng tâm là độ tin cậy và khả năng mở rộng.",
+    "responsibilities": ["Thiết kế API thanh toán và xử lý lỗi.", "Vận hành các dịch vụ có lưu lượng cao."],
+    "required": ["Go", "PostgreSQL", "REST API"],
+    "preferred": ["Kafka"],
+    "companyInfo": "Trong kịch bản mẫu, Stripe cung cấp hạ tầng thanh toán và công cụ tài chính cho doanh nghiệp trực tuyến.",
+    "sources": [{ "label": "JD mẫu · Backend Engineer", "url": "", "note": "Dữ liệu mẫu tích hợp" }]
+  },
+  {
+    "id": "demo-data",
+    "url": "https://jobs.example.com/shopify/data-analyst",
+    "title": "Data Analyst Intern",
+    "company": "Shopify",
+    "initial": "S",
+    "tone": "green",
+    "location": "Remote",
+    "workMode": "Thực tập",
+    "summary": "Phân tích dữ liệu thương mại điện tử và xây dựng báo cáo để hỗ trợ các quyết định của nhóm sản phẩm.",
+    "responsibilities": ["Viết truy vấn SQL để kiểm tra và tổng hợp dữ liệu.", "Xây dựng dashboard và trình bày kết quả phân tích."],
+    "required": ["SQL", "Python", "Tableau"],
+    "preferred": ["dbt"],
+    "companyInfo": "Trong kịch bản mẫu, Shopify cung cấp nền tảng thương mại điện tử giúp doanh nghiệp bán hàng trên nhiều kênh.",
+    "sources": [{ "label": "JD mẫu · Data Analyst Intern", "url": "", "note": "Dữ liệu mẫu tích hợp" }]
+  }
+]
