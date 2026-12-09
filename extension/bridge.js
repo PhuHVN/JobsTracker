@@ -1,4 +1,6 @@
-if (['4175', '5173'].includes(location.port)) {
+async function connectBridge() {
+  const local = location.protocol === 'http:' && ['127.0.0.1','localhost'].includes(location.hostname) && ['4175','5173'].includes(location.port)
+  if (!local && (await chrome.storage.local.get('appOrigin')).appOrigin !== location.origin) return
   document.documentElement.dataset.jobtrackerReader = '1'
   window.addEventListener('message', async event => {
     if (event.source !== window || event.origin !== location.origin || event.data?.type !== 'jt:open') return
@@ -17,3 +19,4 @@ if (['4175', '5173'].includes(location.port)) {
     }
   })
 }
+connectBridge()

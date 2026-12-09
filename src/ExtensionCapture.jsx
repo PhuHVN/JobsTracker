@@ -23,7 +23,7 @@ export default function ExtensionCapture({ url, onCapture }) {
 
   function open() {
     if (!document.documentElement.dataset.jobtrackerReader) {
-      setNotice('Trong trang Tiện ích của Chrome hoặc Edge, bật Chế độ nhà phát triển, chọn Tải tiện ích đã giải nén và mở thư mục extension trong dự án. Sau đó tải lại JobTracker.')
+      setNotice('Chưa kết nối tiện ích. Nếu đã cài bản 1.1, bấm biểu tượng JobTracker, nhập địa chỉ website này rồi tải lại trang. Nếu chưa cài, tải ZIP bên dưới, giải nén và dùng Load unpacked trên trang quản lý tiện ích.')
       return
     }
     const id = crypto.randomUUID()
@@ -31,5 +31,5 @@ export default function ExtensionCapture({ url, onCapture }) {
     setNotice('Hoàn tất xác minh trong tab vừa mở. Giữ tab JobTracker mở để nhận JD.')
     window.postMessage({ type: 'jt:open', id, url }, location.origin)
   }
-  return <div className="provider-row"><Button type="button" variant="outline" disabled={Boolean(request)} onClick={open}>{request ? 'Đang chờ JD…' : 'Mở tin để xác minh'}</Button>{notice && <p role="status">{notice}</p>}</div>
+  return <div className="provider-row"><Button type="button" variant="outline" disabled={Boolean(request)} onClick={open}>{request ? 'Đang chờ JD…' : 'Mở tin để xác minh'}</Button>{notice && <p role="status">{notice}</p>}{notice && !document.documentElement.dataset.jobtrackerReader && <a download href={import.meta.env.BASE_URL + 'jobtracker-extension.zip'}>Tải tiện ích Chrome / Edge (.zip)</a>}</div>
 }

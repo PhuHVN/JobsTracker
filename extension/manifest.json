@@ -1,7 +1,8 @@
 {
   "manifest_version": 3,
   "name": "JobTracker – Nhận JD",
-  "version": "1.0.0",
+  "version": "1.1.0",
+  "action": { "default_title": "Kết nối website JobTracker", "default_popup": "connect.html" },
   "description": "Gửi JD từ tab tuyển dụng bạn mở về JobTracker sau khi trang tải xong.",
   "permissions": ["scripting", "storage"],
   "optional_host_permissions": ["https://*/*", "http://*/*"],

@@ -2,7 +2,7 @@ const tasks = chrome.storage.session
 const getTask = async tabId => (await tasks.get(String(tabId)))[String(tabId)]
 
 async function finish(tabId, task, result) {
-  const reply = await chrome.tabs.sendMessage(task.app, { type: 'jt:result', id: task.id, ...result }).catch(() => null)
+  const reply = await chrome.tabs.sendMessage(task.app, { type: 'jt:result', id: task.id, ...result }, { documentId: task.document }).catch(() => null)
   await tasks.remove(String(tabId))
   if (reply?.received && result.text) {
     const source = await chrome.tabs.get(tabId).catch(() => null)
@@ -13,11 +13,12 @@ async function finish(tabId, task, result) {
 async function openJob(message, sender) {
   const app = new URL(sender.url)
   const url = new URL(message.url)
-  if (sender.frameId !== 0 || !sender.tab || !['http://localhost:4175', 'http://localhost:5173', 'http://127.0.0.1:4175', 'http://127.0.0.1:5173'].includes(app.origin)) return
+  const { appOrigin } = await chrome.storage.local.get('appOrigin')
+  if (sender.frameId !== 0 || !sender.tab || ![appOrigin, 'http://localhost:4175', 'http://localhost:5173', 'http://127.0.0.1:4175', 'http://127.0.0.1:5173'].includes(app.origin)) return
   if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password || url.origin === app.origin) return
   const allowed = await chrome.permissions.contains({ origins: [url.protocol + '//' + url.hostname + '/*'] })
   const tab = await chrome.tabs.create({ url: 'about:blank' })
-  await tasks.set({ [tab.id]: { app: sender.tab.id, url: url.href, id: message.id } })
+  await tasks.set({ [tab.id]: { app: sender.tab.id, document: sender.documentId, url: url.href, id: message.id } })
   await chrome.tabs.update(tab.id, { url: allowed ? url.href : chrome.runtime.getURL('consent.html') })
   return { ok: true }
 }
