@@ -6,7 +6,7 @@ import { Button } from './components/ui/button'
 
 const config = readAdminConfig(import.meta.env)
 const sessionKey = 'jobtracker.admin.v1'
-const sessionValue = config ? JSON.stringify([config.username, config.passwordHash]) : null
+const sessionValue = config ? config.username : null
 
 function hasSession() {
   try {
@@ -27,7 +27,7 @@ export default function AdminGate() {
     setPending(true)
     setError('')
     try {
-      if (!(await verifyAdminLogin(config, fields.get('username').trim(), fields.get('password')))) {
+      if (!(verifyAdminLogin(config, fields.get('username').trim(), fields.get('password')))) {
         setError('Tên đăng nhập hoặc mật khẩu chưa đúng.')
         return
       }

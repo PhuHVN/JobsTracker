@@ -13,9 +13,9 @@ Mở URL Vite in ra và đăng nhập admin. Chọn một mục trong **Thử v�
 
 ## Đăng nhập admin
 
-Sao chép `.env.example` sang `.env.local`, đặt `VITE_ADMIN_USERNAME` và điền chuỗi SHA-256 dạng hex của mật khẩu vào `VITE_ADMIN_PASSWORD_SHA256`. Khởi động lại Vite sau khi đổi cấu hình. Phiên đăng nhập được lưu theo tab bằng SessionStorage.
+Sao chép `.env.example` sang `.env.local`, đặt `VITE_ADMIN_USERNAME` và nhập mật khẩu trực tiếp vào `VITE_ADMIN_PASSWORD`. Khởi động lại Vite sau khi đổi cấu hình. Phiên đăng nhập được lưu theo tab bằng SessionStorage.
 
-Đây là cổng đăng nhập cho bản demo frontend. Tên đăng nhập và mã băm có trong bundle trình duyệt. Để bảo vệ dữ liệu khi triển khai thực tế, cần xác thực phía máy chủ.
+Đây là cổng đăng nhập cho bản demo frontend. Tên đăng nhập và mật khẩu có trong bundle trình duyệt. Để bảo vệ dữ liệu khi triển khai thực tế, cần xác thực phía máy chủ.
 
 ## Phân tích JD thật
 
